@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Poldot Farms — Home</title>
+  <meta name="description" content="Poldot Farms — fresh produce, farm goods, and easy online ordering." />
+  <style>
+    :root{
+      --green:#2f8f4f; --accent:#f2b544; --muted:#6b7280; --bg:#fbfdf9;
+      --card:#ffffff; font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--bg);color:#0f172a}
+    header{background:linear-gradient(90deg,var(--green),#1e5f3f);color:#fff;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#fff2,#ffffff22);display:grid;place-items:center;font-weight:800;color:var(--green)}
+    nav{display:flex;gap:12px;align-items:center}
+    a.btn{background:rgba(255,255,255,0.12);padding:8px 12px;border-radius:8px;color:#fff;text-decoration:none;font-size:15px}
+    a.btn:hover{background:rgba(255,255,255,0.18)}
+    main{max-width:1100px;margin:22px auto;padding:0 18px}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:center}
+    .hero-card{background:var(--card);padding:26px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+    h1{margin:0 0 8px 0;font-size:28px}
+    p.lead{margin:0;color:var(--muted)}
+    .features{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+    .feature{background:#f7fbf7;padding:10px 12px;border-radius:10px;font-size:14px;color:var(--muted)}
+    .sidebar{background:linear-gradient(180deg,#f7fff7,#ffffff);padding:18px;border-radius:12px;border:1px solid #eef6ed}
+    .search{display:flex;gap:8px;margin-bottom:12px}
+    input[type="search"]{flex:1;padding:10px;border-radius:8px;border:1px solid #e6f1e9}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:18px}
+    .card{background:var(--card);padding:12px;border-radius:12px;border:1px solid #eef2f3;display:flex;flex-direction:column;gap:8px}
+    .thumb{height:120px;background:linear-gradient(135deg,#e6f4e9,#ffffff);border-radius:8px;display:grid;place-items:center;color:var(--green);font-weight:700;font-size:18px}
+    .meta{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+    .muted{color:var(--muted);font-size:13px}
+    button.primary{background:var(--green);color:#fff;padding:8px 10px;border:none;border-radius:8px;cursor:pointer}
+    button.ghost{background:transparent;border:1px solid #e3e7e8;padding:8px;border-radius:8px;cursor:pointer}
+    .cart-btn{position:relative}
+    .badge{position:absolute;top:-6px;right:-6px;background:#ff6b6b;color:#fff;font-size:12px;padding:4px 6px;border-radius:999px}
+    footer{max-width:1100px;margin:26px auto;padding:20px 18px;color:var(--muted);font-size:14px}
+    /* Cart drawer */
+    .drawer{position:fixed;right:18px;top:80px;width:360px;max-height:80vh;background:var(--card);border-radius:12px;padding:14px;box-shadow:0 10px 30px rgba(2,6,23,0.12);overflow:auto;transform:translateY(-12px);display:none}
+    .drawer.open{display:block}
+    .cart-item{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed #eef2f3}
+    .qty{display:flex;gap:6px;align-items:center}
+    .small{font-size:13px;color:var(--muted)}
+    .checkout{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+    /* responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .sidebar{order:2}
+      header{padding:12px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">PF</div>
+      <div>
+        <div style="font-size:16px">Poldot Farms</div>
+        <div style="font-size:12px;color:#ecfce6">Local • Fresh • Sustainable</div>
+      </div>
+    </div>
+    <nav>
+      <a class="btn" href="#products">Shop</a>
+      <a class="btn" href="#about">About</a>
+      <a class="btn" href="#contact">Contact</a>
+      <button id="openCart" class="btn cart-btn" aria-label="Open cart">Cart <span id="cartCount" class="badge" style="display:none">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Fresh from our fields to your table</h1>
+        <p class="lead">Poldot Farms grows seasonal vegetables, fruits, dairy and specialty items. Order online for pickup or delivery.</p>
+        <div class="features">
+          <div class="feature">Organic options</div>
+          <div class="feature">Same-week delivery</div>
+          <div class="feature">Wholesale & events</div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+          <a href="#products" class="btn">Browse products</a>
+          <button id="subscribeBtn" class="btn" style="background:var(--accent);color:#222">Subscribe & Save</button>
+        </div>
+
+        <div style="margin-top:18px;font-size:14px;color:var(--muted)">
+          <strong>How it works:</strong> Add items to your cart, choose pickup or delivery at checkout, and pay securely. Orders processed within 48 hours.
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <h3 style="margin:0 0 10px 0">Quick shop</h3>
+        <div class="search">
+          <input id="search" type="search" placeholder="Search produce, e.g., tomatoes" />
+          <button id="clearSearch" class="ghost">Clear</button>
+        </div>
+        <div class="controls">
+          <select id="category">
+            <option value="all">All categories</option>
+            <option value="vegetables">Vegetables</option>
+            <option value="fruits">Fruits</option>
+            <option value="dairy">Dairy</option>
+            <option value="specialty">Specialty</option>
+          </select>
+          <select id="sort">
+            <option value="popular">Sort: Popular</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+          </select>
+        </div>
+
+        <div style="margin-top:12px;font-size:13px;color:var(--muted)">
+          Pickup location: 312 Farm Road • Pickup hours: Tue–Sun 9am–4pm
+        </div>
+      </aside>
+    </section>
+
+    <section id="products" style="margin-top:22px">
+      <h2 style="margin:0 0 8px 0">Products</h2>
+      <p class="small" style="margin:0 0 12px 0">Add items to your cart. Cart persists across visits.</p>
+
+      <div class="products" id="productGrid" aria-live="polite"></div>
+    </section>
+
+    <section id="about" style="margin-top:32px">
+      <h2>About Poldot Farms</h2>
+      <p class="small">Family-run since 1998, Poldot Farms uses regenerative practices and sells directly to customers, restaurants, and grocers. Visit for tours and seasonal events.</p>
+    </section>
+
+    <section id="contact" style="margin-top:18px">
+      <h2>Contact & Orders</h2>
+      <form id="contactForm" style="display:grid;grid-template-columns:1fr 300px;gap:12px;max-width:900px">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <input required name="name" placeholder="Full name" style="padding:10px;border-radius:8px;border:1px solid #e6f1e9" />
+          <input required name="email" type="email" placeholder="Email" style="padding:10px;border-radius:8px;border:1px solid #e6f1e9" />
+          <input name="phone" placeholder="Phone (optional)" style="padding:10px;border-radius:8px;border:1px solid #e6f1e9" />
+          <textarea name="message" placeholder="Message or special requests" rows="4" style="padding:10px;border-radius:8px;border:1px solid #e6f1e9"></textarea>
+          <button type="submit" class="primary" style="max-width:220px">Send inquiry</button>
+        </div>
+
+        <div style="padding:12px;border-radius:8px;background:#fff;border:1px solid #eef2f3">
+          <strong>Order & support</strong>
+          <p class="small" style="margin:8px 0 0 0">Call: (555) 012-3456<br/>Email: orders@poldotfarms.example</p>
+          <div style="margin-top:12px">
+            <label class="small">Preferred contact</label>
+            <select style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6f1e9">
+              <option>Email</option>
+              <option>Phone</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div id="cartDrawer" class="drawer" aria-hidden="true">
+    <h3 style="margin:0 0 10px 0">Your cart</h3>
+    <div id="cartItems"></div>
+    <div class="checkout">
+      <div>
+        <div class="small">Total</div>
+        <div id="cartTotal" style="font-weight:700;font-size:18px">$0.00</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button id="checkoutBtn" class="primary">Checkout</button>
+        <button id="clearCart" class="ghost">Clear</button>
+      </div>
+    </div>
+    <div style="margin-top:10px;font-size:12px;color:var(--muted)">
+      Secure checkout simulated. No payment is processed in this demo.
+    </div>
+  </div>
+
+  <footer>
+    © Poldot Farms • 312 Farm Road • <span style="color:var(--muted)">Local family farm</span>
+  </footer>
+
+  <script>
+    // Sample product catalog
+    const PRODUCTS = [
+      {id:'p1',name:'Heirloom Tomatoes',category:'vegetables',price:4.50,unit:'per lb',desc:'Sweet, vine-ripened heirlooms.'},
+      {id:'p2',name:'Baby Carrots',category:'vegetables',price:3.00,unit:'bunch',desc:'Crunchy and sweet.'},
+      {id:'p3',name:'Strawberries',category:'fruits',price:5.25,unit:'half-pint',desc:'Picked fresh this morning.'},
+      {id:'p4',name:'Free-range Eggs (dozen)',category:'dairy',price:6.75,unit:'dozen',desc:'Brown eggs from pasture hens.'},
+      {id:'p5',name:'Farm Honey',category:'specialty',price:10.00,unit:'8 oz',desc:'Raw wildflower honey.'},
+      {id:'p6',name:'Kale (bunch)',category:'vegetables',price:2.50,unit:'bunch',desc:'Nutrient-dense and fresh.'}
+    ];
+
+    // Cart management using localStorage
+    const CART_KEY = 'poldot_cart_v1';
+    let cart = JSON.parse(localStorage.getItem(CART_KEY) || '{}');
+
+    const productGrid = document.getElementById('productGrid');
+    const cartCount = document.getElementById('cartCount');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartTotalEl = document.getElementById('cartTotal');
+
+    function formatMoney(n){ return '$' + n.toFixed(2); }
+
+    function saveCart(){
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      renderCart();
+      updateCartBadge();
+    }
+
+    function addToCart(id, qty=1){
+      cart[id] = (cart[id] || 0) + qty;
+      saveCart();
+    }
+
+    function setQty(id, qty){
+      if(qty <= 0) delete cart[id];
+      else cart[id] = qty;
+      saveCart();
+    }
+
+    function clearCart(){
+      cart = {};
+      saveCart();
+    }
+
+    function getCartItems(){
+      return Object.entries(cart).map(([id,qty])=>{
+        const p = PRODUCTS.find(x=>x.id===id);
+        return { ...p, qty: qty || 0, subtotal: p.price*(qty||0) };
+      });
+    }
+
+    function updateCartBadge(){
+      const totalQty = Object.values(cart).reduce((s,n)=>s+n,0);
+      if(totalQty>0){
+        cartCount.style.display='inline-block';
+        cartCount.textContent=totalQty;
+      } else cartCount.style.display='none';
+    }
+
+    function renderProducts(list){
+      productGrid.innerHTML = '';
+      (list.length ? list : []).forEach(p=>{
+        const card = document.createElement('div');
+        card.className='card';
+        card.innerHTML = `
+          <div class="thumb">${p.name.split(' ').slice(0,2).map(w=>w[0]).join('')}</div>
+          <div style="flex:1">
+            <div class="meta"><div>${p.name}</div><div>${formatMoney(p.price)}</div></div>
+            <div class="small">${p.unit} • ${p.category}</div>
+            <div class="small" style="margin-top:8px;color:var(--muted)">${p.desc}</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+            <input type="number" min="1" value="1" aria-label="Quantity" style="width:68px;padding:6px;border-radius:8px;border:1px solid #eef6ef" />
+            <button class="primary">Add</button>
+          </div>
+        `;
+        const qtyInput = card.querySelector('input');
+        const btn = card.querySelector('button');
+        btn.addEventListener('click', ()=>{
+          const qty = Math.max(1, parseInt(qtyInput.value||1));
+          addToCart(p.id, qty);
+          openDrawer();
+        });
+        productGrid.appendChild(card);
+      });
+    }
+
+    function renderCart(){
+      const items = getCartItems();
+      cartItemsEl.innerHTML = '';
+      if(items.length===0){
+        cartItemsEl.innerHTML = '<div class="small" style="padding:8px 0">Your cart is empty.</div>';
+        cartTotalEl.textContent = '$0.00';
+        return;
+      }
+      items.forEach(it=>{
+        const row = document.createElement('div');
+        row.className='cart-item';
+        row.innerHTML = `
+          <div style="width:56px;height:56px;border-radius:8px;background:#f3fff6;display:grid;place-items:center;font-weight:700;color:var(--green)">${it.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div style="font-weight:700">${it.name}</div>
+              <div style="font-weight:700">${formatMoney(it.subtotal)}</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
+              <div class="qty small">
+                <button data-action="dec" class="ghost" style="padding:6px">−</button>
+                <div style="padding:4px 8px;border-radius:6px;background:#fafafa;border:1px solid #eef2f3">${it.qty}</div>
+                <button data-action="inc" class="ghost" style="padding:6px">＋</button>
+              </div>
+              <button data-remove class="ghost" style="margin-left:8px">Remove</button>
+            </div>
+          </div>
+        `;
+        const dec = row.querySelector('[data-action="dec"]');
+        const inc = row.querySelector('[data-action="inc"]');
+        const rem = row.querySelector('[data-remove]');
+        dec.addEventListener('click', ()=> setQty(it.id, Math.max(0, it.qty-1)));
+        inc.addEventListener('click', ()=> setQty(it.id, it.qty+1));
+        rem.addEventListener('click', ()=> { setQty(it.id, 0); });
+        cartItemsEl.appendChild(row);
+      });
+      const total = items.reduce((s,i)=>s+i.subtotal,0);
+      cartTotalEl.textContent = formatMoney(total);
+    }
+
+    function openDrawer(){ cartDrawer.classList.add('open'); cartDrawer.setAttribute('aria-hidden','false'); }
+    function closeDrawer(){ cartDrawer.classList.remove('open'); cartDrawer.setAttribute('aria-hidden','true'); }
+
+    // Initial render
+    renderProducts(PRODUCTS);
+    renderCart();
+    updateCartBadge();
+
+    // Search/filter/sort
+    const searchEl = document.getElementById('search');
+    const categoryEl = document.getElementById('category');
+    const sortEl = document.getElementById('sort');
+    const clearSearch = document.getElementById('clearSearch');
+
+    function applyFilters(){
+      const q = (searchEl.value||'').toLowerCase().trim();
+      const cat = categoryEl.value;
+      const sort = sortEl.value;
+      let list = PRODUCTS.filter(p=>{
+        const matchesQ = !q || (p.name + ' ' + p.desc + ' ' + p.category).toLowerCase().includes(q);
+        const matchesCat = cat==='all' || p.category===cat;
+        return matchesQ && matchesCat;
+      });
+      if(sort==='price-asc') list.sort((a,b)=>a.price-b.price);
+      if(sort==='price-desc') list.sort((a,b)=>b.price-a.price);
+      renderProducts(list);
+    }
+    searchEl.addEventListener('input', applyFilters);
+    categoryEl.addEventListener('change', applyFilters);
+    sortEl.addEventListener('change', applyFilters);
+    clearSearch.addEventListener('click', ()=>{ searchEl.value=''; applyFilters(); });
+
+    // Cart drawer controls
+    document.getElementById('openCart').addEventListener('click', ()=> openDrawer());
+    document.getElementById('clearCart').addEventListener('click', ()=> { if(confirm('Clear cart?')) clearCart(); });
+
+    // Checkout simulation
+    document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+      const items = getCartItems();
+      if(items.length===0){ alert('Cart is empty.'); return; }
+
+      // Simple checkout form prompt flow
+      const name = prompt('Full name for order:');
+      if(!name) return;
+      const addressOrPickup = prompt('Enter delivery address or type "pickup" for pickup:');
+      if(addressOrPickup===null) return;
+      const phone = prompt('Phone number (optional):') || '';
+      // "Process" order
+      const order = {id: 'ORD-' + Date.now(), name, addressOrPickup, phone, items, total: items.reduce((s,i)=>s+i.subtotal,0)};
+      // In real app: send to server. Here we just show confirmation and clear cart.
+      alert('Thank you! Order placed: ' + order.id + '\\nTotal: ' + formatMoney(order.total));
+      clearCart();
+      closeDrawer();
+    });
+
+    // Contact form: simulated submit
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      alert('Inquiry sent. We will contact you soon.');
+      e.target.reset();
+    });
+
+    // Subscription button
+    document.getElementById('subscribeBtn').addEventListener('click', ()=>{
+      const email = prompt('Enter email to subscribe for weekly boxes and discounts:');
+      if(email) alert('Thanks — ' + email + ' subscribed!');
+    });
+
+    // Close drawer on outside click (basic)
+    document.addEventListener('click', (e)=>{
+      if(!cartDrawer.classList.contains('open')) return;
+      const inside = cartDrawer.contains(e.target) || e.target.closest('#openCart');
+      if(!inside) closeDrawer();
+    });
+
+    // Keep UI synced when storage changes (multiple tabs)
+    window.addEventListener('storage', ()=> {
+      cart = JSON.parse(localStorage.getItem(CART_KEY) || '{}');
+      renderCart();
+      updateCartBadge();
+    });
+  </script>
+</body>
+</html>
