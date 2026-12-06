@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poldot Technology - Product Store</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        POLDOT <span>TECH</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="store.html" class="active">Store</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+      <div>
+        <h1 class="page-title">Hardware & <span>Software Store</span></h1>
+        <p class="page-subtitle" style="margin-bottom: 0;">Equip your organization with industry-grade products.</p>
+      </div>
+      <div style="background: var(--bg-card); padding: 0.75rem 1.25rem; border-radius: 8px; border: 1px solid var(--border-color); color: var(--gold); font-weight: bold;">
+        Cart Items: <span id="cart-count" style="color: white;">0</span>
+      </div>
+    </div>
+
+    <div class="grid" id="products-container">
+      <!-- Products and responsive image boxes loaded via js/store.js -->
+    </div>
+  </main>
+
+  <!-- WhatsApp Floating Icon: Replace YOUR_WHATSAPP_NUMBER with Poldot's official WhatsApp number (e.g. 2348012345678) -->
+  <a
+    href="https://wa.me/YOUR_WHATSAPP_NUMBER?text=Hello%20Poldot%20Technology%2C%20I%20would%20like%20to%20make%20an%20inquiry%20from%20your%20official%20website."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float"
+    aria-label="Contact Poldot Technology on WhatsApp"
+    title="Chat with Poldot Technology on WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.352.613 4.648 1.781 6.672L2.56 29.333l6.827-1.792a13.26 13.26 0 0 0 6.617 1.792h.006c7.36 0 13.323-5.973 13.323-13.33 0-3.562-1.387-6.912-3.904-9.43-2.517-2.517-5.867-3.906-9.426-3.906zm7.829 18.928c-.325.92-1.888 1.76-2.64 1.867-.677.096-1.536.139-2.475-.16-.57-.181-1.301-.427-2.24-.832-3.941-1.701-6.517-5.669-6.715-5.93-.197-.261-1.6-2.128-1.6-4.059s1.013-2.88 1.37-3.275c.363-.395.789-.491 1.056-.491.261 0 .528.005.757.016.245.011.571-.091.896.683.336.8 1.136 2.773 1.237 2.976.101.203.171.443.037.704-.133.267-.203.432-.395.667-.197.235-.416.523-.597.704-.197.197-.405.411-.176.805.235.395 1.045 1.723 2.24 2.789 1.536 1.371 2.832 1.797 3.227 1.995.395.197.629.165.864-.101.24-.261.992-1.157 1.259-1.552.261-.395.528-.325.89-.197.368.128 2.32 1.093 2.72 1.291.395.197.661.299.757.464.101.171.101.976-.224 1.893z"/>
+    </svg>
+  </a>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>Poldot Technology</h4>
+        <p style="color: var(--text-muted);">Innovating the future with high-performance tech hardware, enterprise cloud solutions, and advanced IoT systems.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="news.html">News & Updates</a></li>
+          <li><a href="store.html">Product Store</a></li>
+          <li><a href="history.html">Our History</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="gallery.html">Media Gallery</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Poldot Technology Inc. All rights reserved. Designed with Gold, Navy & White.
+    </div>
+  </footer>
+  <script src="js/store.js"></script>
+</body>
+</html>

@@ -20,7 +20,7 @@
     a.btn:hover{background:rgba(255,255,255,0.18)}
     main{max-width:1100px;margin:22px auto;padding:0 18px}
     .hero{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:center}
-    .hero-card{background:var(--card);padding:26px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+    .hero-card{background:rgba(144, 238, 144, 0.225);padding:26px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
     h1{margin:0 0 8px 0;font-size:28px}
     p.lead{margin:0;color:var(--muted)}
     .features{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
@@ -36,11 +36,11 @@
     .muted{color:var(--muted);font-size:13px}
     button.primary{background:var(--green);color:#fff;padding:8px 10px;border:none;border-radius:8px;cursor:pointer}
     button.ghost{background:transparent;border:1px solid #e3e7e8;padding:8px;border-radius:8px;cursor:pointer}
-    .cart-btn{position:relative}
+    .cart-btn{position:relative;background:rgba(255,255,255,0.12);color:#fff;border:none;padding:8px 12px;border-radius:8px;font-size:15px}
     .badge{position:absolute;top:-6px;right:-6px;background:#ff6b6b;color:#fff;font-size:12px;padding:4px 6px;border-radius:999px}
     footer{max-width:1100px;margin:26px auto;padding:20px 18px;color:var(--muted);font-size:14px}
     /* Cart drawer */
-    .drawer{position:fixed;right:18px;top:80px;width:360px;max-height:80vh;background:var(--card);border-radius:12px;padding:14px;box-shadow:0 10px 30px rgba(2,6,23,0.12);overflow:auto;transform:translateY(-12px);display:none}
+    .drawer{position:fixed;right:18px;top:80px;width:360px;max-height:80vh;background:var(--card);border-radius:12px;padding:14px;box-shadow:0 10px 30px rgba(5, 48, 240, 0.12);overflow:auto;transform:translateY(-12px);display:none}
     .drawer.open{display:block}
     .cart-item{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed #eef2f3}
     .qty{display:flex;gap:6px;align-items:center}
@@ -123,7 +123,9 @@
       <h2 style="margin:0 0 8px 0">Products</h2>
       <p class="small" style="margin:0 0 12px 0">Add items to your cart. Cart persists across visits.</p>
 
-      <div class="products" id="productGrid" aria-live="polite"></div>
+      <div class="products" id="productGrid" aria-live="polite">
+
+      </div>
     </section>
 
     <section id="about" style="margin-top:32px">
@@ -182,7 +184,7 @@
   <script>
     // Sample product catalog
     const PRODUCTS = [
-      {id:'p1',name:'Heirloom Tomatoes',category:'vegetables',price:4.50,unit:'per lb',desc:'Sweet, vine-ripened heirlooms.'},
+      {id:'p1',name:'Peirloom Tomatoes',category:'vegetables',price:2.50,unit:'per lb',desc:'Sweet, vine-ripened heirlooms.'},
       {id:'p2',name:'Baby Carrots',category:'vegetables',price:3.00,unit:'bunch',desc:'Crunchy and sweet.'},
       {id:'p3',name:'Strawberries',category:'fruits',price:5.25,unit:'half-pint',desc:'Picked fresh this morning.'},
       {id:'p4',name:'Free-range Eggs (dozen)',category:'dairy',price:6.75,unit:'dozen',desc:'Brown eggs from pasture hens.'},

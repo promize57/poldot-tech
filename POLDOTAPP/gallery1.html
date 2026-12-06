@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poldot Technology - Gallery</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .gallery-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .gallery-img {
+      width: 100%;
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        POLDOT <span>TECH</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li><li><a href="news.html">News</a></li><li><a href="store.html">Store</a></li><li><a href="history.html">History</a></li><li><a href="gallery.html" class="active">Gallery</a></li><li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Media & <span>Project Gallery</span></h1>
+    <p class="page-subtitle">Visual highlights of our hardware facilities, labs, and corporate summits.</p>
+      <div style="display: flex; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap;">
+  <button class="btn btn-outline" onclick="filterGallery('All')">All</button>
+  <button class="btn btn-outline" onclick="filterGallery('Hosting Facility')">Hosting Facility</button>
+  <button class="btn btn-outline" onclick="filterGallery('Hardware R&D')">Hardware R&D</button>
+  <button class="btn btn-outline" onclick="filterGallery('Cloud Operations')">Cloud Operations</button>
+</div>
+
+    <div class="grid" id="gallery-container">
+      <!-- Rendered via gallery.js -->
+    </div>
+</div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>Poldot Technology</h4>
+        <p style="color: var(--text-muted);">Innovating the future with high-performance tech hardware, enterprise cloud solutions, and advanced IoT systems.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="news.html">News & Updates</a></li>
+          <li><a href="store.html">Product Store</a></li>
+          <li><a href="history.html">Our History</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="gallery.html">Media Gallery</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Poldot Technology Inc. All rights reserved. Designed with Gold, Navy & White.
+    </div>
+  </footer>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

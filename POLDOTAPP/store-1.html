@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poldot Technology - Product Store</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        POLDOT <span>TECH</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li><li><a href="news.html">News</a></li><li><a href="store.html" class="active">Store</a></li><li><a href="history.html">History</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+      <div>
+        <h1 class="page-title">Hardware & <span>Software Store</span></h1>
+        <p class="page-subtitle" style="margin-bottom: 0;">Equip your organization with industry-grade products.</p>
+      </div>
+      <div style="background: var(--bg-card); padding: 0.75rem 1.5rem; border-radius: 8px; border: 1px solid var(--border-color); color: var(--gold); font-weight: bold;">
+        Cart Items: <span id="cart-count" style="color: white;">0</span>
+      </div>
+    </div>
+
+    <div class="grid" id="products-container">
+      <!-- Products loaded via store.js -->
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>Poldot Technology</h4>
+        <p style="color: var(--text-muted);">Innovating the future with high-performance tech hardware, enterprise cloud solutions, and advanced IoT systems.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="news.html">News & Updates</a></li>
+          <li><a href="store.html">Product Store</a></li>
+          <li><a href="history.html">Our History</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="gallery.html">Media Gallery</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Poldot Technology Inc. All rights reserved. Designed with Gold, Navy & White.
+    </div>
+  </footer>
+  <script src="js/store.js"></script>
+</body>
+</html>

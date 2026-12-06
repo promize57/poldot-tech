@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poldot Technology - Gallery Albums</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .album-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .album-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+    .album-cover {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background-color: #112240;
+    }
+    .photo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .photo-card:hover {
+      transform: scale(1.02);
+      border-color: var(--gold);
+    }
+    .photo-thumb {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background-color: #112240;
+    }
+    /* Lightbox Overlay */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 15, 30, 0.95);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 2rem;
+    }
+    .lightbox.active {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 75vh;
+      border: 2px solid var(--gold);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    }
+    .lightbox-controls {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <!--<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>-->
+        <img src="images/logo-t.png" alt="poldot-image" class="logo" height="70" width="100" viewBox="0 0 24 24" fill="none">
+        POLDOT <span>TECH</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="store.html">Store</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="gallery.html" class="active">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Dynamic Header & Back Button -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+      <div>
+        <h1 class="page-title" id="gallery-heading">Media & <span>Project Albums</span></h1>
+        <p class="page-subtitle" id="gallery-subheading" style="margin-bottom: 0;">Select an album folder below to explore photos from each facility and division.</p>
+      </div>
+      <button id="back-to-albums-btn" class="btn btn-outline" style="display: none;" onclick="showAlbums()">
+        &larr; Back to All Albums
+      </button>
+    </div>
+
+    <!-- Main Container (Switches between Albums Grid and Inside-Album Photos Grid) -->
+    <div class="grid" id="gallery-container"></div>
+  </main>
+
+  <!-- Fullscreen Image Lightbox Viewer -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <img id="lightbox-img" src="" alt="Full View">
+    <h3 id="lightbox-caption" style="color: var(--gold); margin-top: 1rem; text-align: center;"></h3>
+    <div class="lightbox-controls">
+      <button class="btn btn-outline" onclick="changePhoto(-1)">&larr; Previous</button>
+      <button class="btn" onclick="closeLightbox(event, true)">Close Viewer</button>
+      <button class="btn btn-outline" onclick="changePhoto(1)">Next &rarr;</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>Poldot Technology</h4>
+        <p style="color: var(--text-muted);">Innovating the future with high-performance tech hardware, enterprise cloud solutions, and advanced IoT systems.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="news.html">News & Updates</a></li>
+          <li><a href="store.html">Product Store</a></li>
+          <li><a href="history.html">Our History</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="gallery.html">Media Gallery</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Poldot Technology Inc. All rights reserved. Designed with Gold, Navy & White.
+    </div>
+  </footer>
+
+  <script src="js/gallery.js"></script>
+</body>
+</html>
